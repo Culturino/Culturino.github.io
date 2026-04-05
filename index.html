@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muhammad Sattorov – CV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --accent: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --chip: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #020617 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 56px;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,0.96));
+      border-radius: 18px;
+      box-shadow: 0 24px 80px rgba(15,23,42,0.9);
+      padding: 32px 26px 32px;
+      border: 1px solid rgba(148,163,184,0.2);
+      backdrop-filter: blur(12px);
+    }
+    @media (min-width: 720px) {
+      .card { padding: 40px 40px 40px; }
+      .header-grid {
+        display: grid;
+        grid-template-columns: 2fr 1.4fr;
+        gap: 24px;
+        align-items: center;
+      }
+    }
+    h1, h2, h3 { margin: 0; }
+    h1 {
+      font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+      letter-spacing: 0.03em;
+    }
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(56,189,248,0.5);
+      color: var(--accent);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+    .muted { color: var(--muted); }
+    .header-meta {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .header-meta span + span::before {
+      content: "•";
+      margin: 0 8px;
+      opacity: 0.5;
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+    .section {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(51,65,85,0.9);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border: 1px solid rgba(30,64,175,0.7);
+    }
+    .item {
+      margin-bottom: 18px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .item-title {
+      font-weight: 600;
+    }
+    .item-meta {
+      text-align: right;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+    li + li {
+      margin-top: 4px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 880px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .project-card {
+      background: radial-gradient(circle at top left, #020617, #020617 55%);
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 14px 14px 12px;
+      box-shadow: 0 14px 40px rgba(15,23,42,0.55);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .project-card ul {
+      margin-top: 4px;
+      flex: 1;
+    }
+    .project-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51,65,85,0.7);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+    .project-footer svg {
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+    .project-footer a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .project-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="header-grid">
+        <div>
+          <div class="badge">Artificial Intelligence Student</div>
+          <h1>Muhammad Sattorov</h1>
+          <div class="header-meta">
+            <span>Poznań, Greater Poland, PL</span>
+          </div>
+          <p style="margin-top: 12px; font-size: 0.95rem;">
+            Artificial Intelligence student at Politechnika Poznańska with practical experience in machine learning,
+            computer vision, software engineering, operational research, LLMs and web development.
+            Passionate about implementing learned knowledge into real world applications that solve real world problems.
+          </p>
+        </div>
+        <div>
+          <div class="pill">Contact</div>
+          <ul class="contact-list" style="margin-top: 10px;">
+            <li><strong>Email:</strong> <a href="mailto:m.sattorov2005@gmail.com">m.sattorov2005@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+48573966094">+48 573 966 094</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/msattorov/" target="_blank">/in/msattorov</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/Culturino" target="_blank">github.com/Culturino</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2>Skills</h2>
+        <div class="two-col">
+          <div>
+            <h3>Spoken languages</h3>
+            <div class="chips">
+              <span class="chip">English (Near-Native)</span>
+              <span class="chip">Arabic (Fluent)</span>
+              <span class="chip">Russian (Fluent)</span>
+              <span class="chip">Tajik (Native)</span>
+            </div>
+          </div>
+          <div>
+            <h3>Programming languages</h3>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Java</span>
+              <span class="chip">C++</span>
+              <span class="chip">C</span>
+              <span class="chip">HTML/CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <h3>Frameworks & Libraries</h3>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">JUnit4</span>
+            <span class="chip">Pandas</span>
+            <span class="chip">NumPy</span>
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">TensorFlow</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">PyTorch</span>
+            <span class="chip">Mockito</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <h3>Tools & Platforms</h3>
+          <div class="chips">
+            <span class="chip">Git</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Docker</span>
+            <span class="chip">CI/CD</span>
+            <span class="chip">IntelliJ</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <h3>Databases</h3>
+          <div class="chips">
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">MySQL</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <h3>Soft skills</h3>
+          <div class="chips">
+            <span class="chip">Teamwork & Collaboration</span>
+            <span class="chip">Technical Communication</span>
+            <span class="chip">Problem Solving</span>
+            <span class="chip">Adaptability</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <h2>Education</h2>
+        <div class="item">
+          <div class="item-header">
+            <div>
+              <div class="item-title">Poznań University of Technology</div>
+              <div class="muted">Bachelor of Engineering (Inżynier) in Artificial Intelligence</div>
+            </div>
+            <div class="item-meta">Oct 2023 – Mar 2027</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects & Research -->
+      <section class="section">
+        <h2>Projects & Research</h2>
+
+        <div class="projects-grid">
+
+          <!-- G.R.E.A.T. -->
+          <div class="project-card">
+            <div class="project-title">Green Respite Environmental Assessment Tool (G.R.E.A.T.)</div>
+            <div class="project-meta">Kotlin, Python, Pandas, Data Analysis Theory</div>
+            <ul>
+              <li>Designed and developed the user interface for a custom smartwatch application, focusing on an intuitive experience.</li>
+              <li>Engineered a robust data collection pipeline that handles different input methods and stores data within the smartwatch.</li>
+              <li>Conducted analytical tests on gathered data, applying data analysis theory to find patterns.</li>
+              <li>Led discussions with project sponsors, presenting progress reports, strategic suggestions, and findings.</li>
+            </ul>
+          </div>
+
+          <!-- Traffic Analyzer -->
+          <div class="project-card">
+            <div class="project-title">Traffic Analyzer</div>
+            <div class="project-meta">Python, OpenCV, NumPy, Pandas (Computer Vision / Signal Processing)</div>
+            <ul>
+              <li>Built a vehicle detection and traffic characterization pipeline using Distributed Acoustic Sensing (DAS) signals.</li>
+              <li>Estimated vehicle presence, category, and speed from raw signals.</li>
+              <li>Applied optimization methods to improve accuracy and precision of the analyzer.</li>
+            </ul>
+            <div class="project-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <a href="https://github.com/Culturino/DAS_analyzer" target="_blank">github.com/Culturino/DAS_analyzer</a>
+            </div>
+          </div>
+
+          <!-- LSTM Pattern Recognition -->
+          <div class="project-card">
+            <div class="project-title">LSTM-based Model for Pattern Recognition</div>
+            <div class="project-meta">Python, scikit-learn, TensorFlow, NumPy, Pandas</div>
+            <ul>
+              <li>Designed and implemented an LSTM-based model to detect flaws in products based on sensor signals.</li>
+            </ul>
+            <div class="project-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <a href="https://github.com/Culturino/WaveClassify" target="_blank">github.com/Culturino/WaveClassify</a>
+            </div>
+          </div>
+
+          <!-- Monopoly Board CV -->
+          <div class="project-card">
+            <div class="project-title">Monopoly Board Computer Vision Tracker</div>
+            <div class="project-meta">Python, OpenCV, Computer Vision</div>
+            <ul>
+              <li>Built a computer vision pipeline that tracks the state of a physical Monopoly board from camera input, detecting player tokens, properties and key game events using OpenCV and custom image processing.</li>
+            </ul>
+            <div class="project-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <a href="https://github.com/Culturino/Monopoly_tracker" target="_blank">github.com/Culturino/Monopoly_tracker</a>
+            </div>
+          </div>
+
+          <!-- Cyrillic OCR -->
+          <div class="project-card">
+            <div class="project-title">Cyrillic OCR System</div>
+            <div class="project-meta">Python, Computer Vision, Deep Learning</div>
+            <ul>
+              <li>Built an OCR system for the Cyrillic alphabet, combining image preprocessing, character segmentation and a neural network classifier to recognize printed text in multiple Slavic languages.</li>
+            </ul>
+          </div>
+
+          <!-- Crack Detection -->
+          <div class="project-card">
+            <div class="project-title">Crack Detection Project</div>
+            <div class="project-meta">Python, CNNs, Computer Vision</div>
+            <ul>
+              <li>Developed a deep learning model to detect cracks in concrete surfaces, training a CNN on labeled images and using activation maps to visualize and validate the learned features.</li>
+            </ul>
+          </div>
+
+          <!-- Wikipedia Recommender -->
+          <div class="project-card">
+            <div class="project-title">Wikipedia Recommender</div>
+            <div class="project-meta">Python, NLP, FAISS</div>
+            <ul>
+              <li>Implemented a Wikipedia article recommender system using NLP preprocessing (lemmatization and stop-word removal) and FAISS-based vector search to retrieve semantically similar articles.</li>
+            </ul>
+          </div>
+
+          <!-- Applied Data Mining Toolkit -->
+          <div class="project-card">
+            <div class="project-title">Applied Data Mining Toolkit</div>
+            <div class="project-meta">Python, Data Mining, Machine Learning</div>
+            <ul>
+              <li>Implemented workflows for preprocessing, feature extraction, feature selection, clustering and association rule mining to uncover patterns in structured datasets.</li>
+            </ul>
+          </div>
+
+          <!-- Optimized Route Finder -->
+          <div class="project-card">
+            <div class="project-title">Optimized Route Finder</div>
+            <div class="project-meta">C++, Python, NumPy</div>
+            <ul>
+              <li>Developed a robust algorithm for computing optimized shortest routes between two points on a map, focusing on efficiency and scalability.</li>
+            </ul>
+          </div>
+
+          <!-- Combinatorial Optimization Search Toolkit -->
+          <div class="project-card">
+            <div class="project-title">Combinatorial Optimization Search Toolkit</div>
+            <div class="project-meta">Python, Algorithms, Search</div>
+            <ul>
+              <li>Built a collection of search-based algorithms, including variations of depth-first and beam-style methods, to experiment with solving generic combinatorial optimization tasks.</li>
+            </ul>
+          </div>
+
+          <!-- Assembly Project -->
+          <div class="project-card">
+            <div class="project-title">Assembly Project</div>
+            <div class="project-meta">Assembly, Computer Architecture</div>
+            <ul>
+              <li>Implemented several low-level routines in assembly language, exploring how basic operations and control flow work close to the hardware.</li>
+            </ul>
+          </div>
+
+          <!-- BMP Parser -->
+          <div class="project-card">
+            <div class="project-title">BMP Parser</div>
+            <div class="project-meta">C, Binary Formats</div>
+            <ul>
+              <li>Created a small utility in C for reading and handling BMP image files, focusing on working directly with binary formats.</li>
+            </ul>
+          </div>
+
+          <!-- Simple Shopping Mocksite -->
+          <div class="project-card">
+            <div class="project-title">Simple Shopping Mocksite</div>
+            <div class="project-meta">HTML, CSS, SQL, JavaScript, Node.js</div>
+            <ul>
+              <li>Implemented an e-shopping website with standard e-commerce functionality and support for a large number of clients, including front-end UI and back-end data handling.</li>
+            </ul>
+            <div class="project-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <a href="https://github.com/Culturino/Simple_Shop" target="_blank">github.com/Culturino/Simple_Shop</a>
+            </div>
+          </div>
+
+          <!-- Java Ants Project -->
+          <div class="project-card">
+            <div class="project-title">Java Ants Project</div>
+            <div class="project-meta">Java, OOP, Simulation</div>
+            <ul>
+              <li>Created an ant colony battle simulator in Java, demonstrating inheritance, polymorphism and encapsulation through different ant types and behaviors.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+</body>
+</html>
